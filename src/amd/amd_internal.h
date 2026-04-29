@@ -7,7 +7,9 @@
 
 /* AMD will be exceedingly slow when running in debug mode. */
 #if 1
-#define NDEBUG
+#ifndef NDEBUG
+#define NDEBUG 1
+#endif
 #endif
 
 #include "amd.h"

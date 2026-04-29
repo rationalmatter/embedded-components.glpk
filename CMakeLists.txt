@@ -20,6 +20,16 @@ file(GLOB_RECURSE SRC_FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.c)
 
 add_library(${GLPK} ${SRC_FILES})
 
+# GLPK (and bundled components like AMD/zlib) is vendor code and can be noisy
+# under AppleClang. We intentionally suppress a few warning classes here to
+# keep iOS builds readable and avoid drowning out warnings from our own code.
+target_compile_options(${GLPK} PRIVATE
+    $<$<C_COMPILER_ID:AppleClang,Clang>:-Wno-shorten-64-to-32>
+    $<$<C_COMPILER_ID:AppleClang,Clang>:-Wno-logical-op-parentheses>
+    $<$<C_COMPILER_ID:AppleClang,Clang>:-Wno-unused-value>
+    $<$<C_COMPILER_ID:AppleClang,Clang>:-Wno-shift-negative-value>
+)
+
 target_include_directories(${GLPK} PRIVATE 
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/amd
